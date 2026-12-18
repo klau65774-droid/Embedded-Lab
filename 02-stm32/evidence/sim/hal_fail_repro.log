@@ -1,0 +1,11 @@
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c -Istm32 -Itests/hal_stub stm32/board.c stm32/display.c tests/hal_stub/test_board.c -o build/hal_fail_repro.exe
+compile exit=0
+$ build/hal_fail_repro.exe
+FAIL empty ORE -> SET INTERVAL 2500 expected=OK interval=2000 actual=ERR FORMAT
+
+FAIL SET INTERVAL 9999999999999abc expected=ERR FORMAT interval=2000 actual=ERR RANGE
+
+RX attempt=106 HAL_BUSY
+RX attempt=107 HAL_BUSY
+FAIL RX HAL_BUSY x2 -> 8 ready steps retries=0 armed=0 SET INTERVAL 3000 interval=2000 reply=<none>
+run exit=3

@@ -1,0 +1,34 @@
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/scheduler.c core/telemetry.c -DP02_FORMAT_PROBE tests/unit.c -o build/unit.exe
+exit 0 unit.build.log
+$ build/unit.exe
+exit 0 unit.log
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c sim/sim_main.c -o build/sim.exe
+exit 0 sim.build.log
+$ build/sim.exe
+exit 0 sim.log
+POT ms=26500 th=281 state=1
+POT ms=27040 th=338 state=0
+CMD ms=3600100 SET INTERVAL 3000 -> OK period=3000
+CMD ms=3600200 SET INTERVAL 1999 -> ERR RANGE period=3000
+POT ms=3600500 th=281 state=1
+POT ms=3601040 th=338 state=0
+CMD ms=3612100 SET INTERVAL 2000 -> OK period=2000
+regions early=8 middle=9 late=9 commands=3
+verified 3598 samples and 26 key events
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/scheduler.c core/telemetry.c -DP02_FORMAT_PROBE tests/unit.c -o build/unit.O2.exe
+exit 0 unit.O2.build.log
+$ build/unit.O2.exe
+exit 0 unit.O2.log
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c sim/sim_main.c -o build/sim.O2.exe
+exit 0 sim.O2.build.log
+$ build/sim.O2.exe
+exit 0 sim.O2.log
+POT ms=26500 th=281 state=1
+POT ms=27040 th=338 state=0
+CMD ms=3600100 SET INTERVAL 3000 -> OK period=3000
+CMD ms=3600200 SET INTERVAL 1999 -> ERR RANGE period=3000
+POT ms=3600500 th=281 state=1
+POT ms=3601040 th=338 state=0
+CMD ms=3612100 SET INTERVAL 2000 -> OK period=2000
+regions early=8 middle=9 late=9 commands=3
+verified 3598 samples and 26 key events

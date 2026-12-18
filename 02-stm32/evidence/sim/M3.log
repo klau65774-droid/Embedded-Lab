@@ -1,0 +1,17 @@
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c tests/unit.c -o build/unit.exe
+exit 0 unit.build.log
+$ build/unit.exe
+exit 0 unit.log
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c sim/sim_main.c -o build/sim.exe
+exit 0 sim.build.log
+$ build/sim.exe
+exit 0 sim.log
+verified 3600 samples and 20 key events
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c -Istm32 -Itests/hal_stub stm32/board.c stm32/display.c tests/hal_stub/test_board.c -o build/hal.exe
+exit 0 hal.build.log
+$ build/hal.exe
+exit 0 hal.log
+keys=20 responses=20 missed=0 min_ms=30 max_ms=39 pot_transitions=2
+samples=3600 gaps=3599 min_ms=2000 max_ms=2000 max_error_ms=0 max_step_us=21 failures=4 restarts=0
+PASS PC simulation
+PASS 83 disconnect positions, checksum reject and recover, UART, OLED frames=170, backup restart=1

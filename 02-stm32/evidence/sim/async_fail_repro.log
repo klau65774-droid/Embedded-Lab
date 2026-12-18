@@ -1,0 +1,18 @@
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c -Istm32 -Itests/hal_stub -DP02_PROBE stm32/display.c tests/hal_stub/test_board.c -o build/async_fail_repro.exe
+compile exit=0
+$ build/async_fail_repro.exe
+TX bytes=175 start_us=10000 done_us=25191 duration_us=15191 RX bytes=171 last_us=14844
+reply[1]=ERR FORMAT
+
+reply[2]=OK
+
+reply[3]=OK
+
+reply[4]=OK
+
+reply[5]=OK
+
+reply[6]=OK
+
+FAIL busy_steps=171 RX peak=127 dropped=44 replies=6 correct=5 expected=9 interval=2600
+run exit=1

@@ -1,0 +1,30 @@
+# Build outputs (C / MinGW / STM32)
+build/
+out/
+Debug/
+Release/
+*.o
+*.obj
+*.d
+*.a
+*.lib
+*.exe
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# IDE & OS
+.vscode/
+.idea/
+*.suo
+*.user
+.DS_Store
+Thumbs.db

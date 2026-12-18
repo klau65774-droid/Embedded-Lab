@@ -1,0 +1,1 @@
+Assertion failed: (a->state == ALARM_ACTIVE) == ((n>=2 && n<=5) || n==7), file sim/sim_main.c, line 70

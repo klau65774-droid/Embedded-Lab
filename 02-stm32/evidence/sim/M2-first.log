@@ -1,0 +1,8 @@
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c tests/unit.c -o build/unit.exe
+exit 0 unit.build.log
+$ build/unit.exe
+exit 0 unit.log
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Icore core/adc_filter.c core/alarm_fsm.c core/button_fsm.c core/dht.c core/oled_view.c core/scheduler.c core/telemetry.c sim/sim_main.c -o build/sim.exe
+exit 0 sim.build.log
+$ build/sim.exe
+exit 3221226505 sim.log

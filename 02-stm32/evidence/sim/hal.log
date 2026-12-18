@@ -1,0 +1,111 @@
+TX bytes=175 start_us=10000 done_us=25191 duration_us=15191 RX bytes=171 last_us=14844
+reply[1]=OK
+reply[2]=OK
+reply[3]=OK
+reply[4]=OK
+reply[5]=OK
+reply[6]=OK
+reply[7]=OK
+reply[8]=OK
+reply[9]=OK
+PASS busy_steps=171 RX peak=19 dropped=0 replies=9 correct=9 expected=9 interval=2900
+KEY delayed IRQ done_us=75191 release_us=211000 queued=2
+PASS FIFO first KEY pressed=61 switch=100 key_lat_ms=39 page=2
+PASS FIFO second KEY pressed=155 switch=190 key_lat_ms=35 page=3
+PASS dirty restart tx_busy/discard/reply_pending cleared, first command=OK
+PASS empty ORE -> SET INTERVAL 2500 expected=OK interval=2500 actual=OK
+PASS SET INTERVAL 9999999999999abc expected=ERR FORMAT interval=2500 actual=ERR FORMAT
+RX attempt=314 HAL_BUSY
+RX attempt=315 HAL_BUSY
+PASS RX HAL_BUSY x2 -> 8 ready steps retries=1 armed=1 SET INTERVAL 3000 interval=3000 reply=OK
+PASS clear ORE=2 FE=1 NE=1 PE=1 including combined error
+PASS partial and queued lines discarded through LF
+PASS TX HAL_BUSY attempts=2 reply=OK
+PASS TX HAL_BUSY attempts=2 reply=ERR RANGE
+PASS SPI startup busy and DMA error: CS high, windows=2 completed=1
+cut=0 phase=2 pending_149us timeout_150us failures=1
+cut=1 phase=3 pending_149us timeout_150us failures=2
+cut=2 phase=4 pending_149us timeout_150us failures=3
+cut=3 phase=5 pending_149us timeout_150us failures=4
+cut=4 phase=6 pending_149us timeout_150us failures=5
+cut=5 phase=5 pending_149us timeout_150us failures=6
+cut=6 phase=6 pending_149us timeout_150us failures=7
+cut=7 phase=5 pending_149us timeout_150us failures=8
+cut=8 phase=6 pending_149us timeout_150us failures=9
+cut=9 phase=5 pending_149us timeout_150us failures=10
+cut=10 phase=6 pending_149us timeout_150us failures=11
+cut=11 phase=5 pending_149us timeout_150us failures=12
+cut=12 phase=6 pending_149us timeout_150us failures=13
+cut=13 phase=5 pending_149us timeout_150us failures=14
+cut=14 phase=6 pending_149us timeout_150us failures=15
+cut=15 phase=5 pending_149us timeout_150us failures=16
+cut=16 phase=6 pending_149us timeout_150us failures=17
+cut=17 phase=5 pending_149us timeout_150us failures=18
+cut=18 phase=6 pending_149us timeout_150us failures=19
+cut=19 phase=5 pending_149us timeout_150us failures=20
+cut=20 phase=6 pending_149us timeout_150us failures=21
+cut=21 phase=5 pending_149us timeout_150us failures=22
+cut=22 phase=6 pending_149us timeout_150us failures=23
+cut=23 phase=5 pending_149us timeout_150us failures=24
+cut=24 phase=6 pending_149us timeout_150us failures=25
+cut=25 phase=5 pending_149us timeout_150us failures=26
+cut=26 phase=6 pending_149us timeout_150us failures=27
+cut=27 phase=5 pending_149us timeout_150us failures=28
+cut=28 phase=6 pending_149us timeout_150us failures=29
+cut=29 phase=5 pending_149us timeout_150us failures=30
+cut=30 phase=6 pending_149us timeout_150us failures=31
+cut=31 phase=5 pending_149us timeout_150us failures=32
+cut=32 phase=6 pending_149us timeout_150us failures=33
+cut=33 phase=5 pending_149us timeout_150us failures=34
+cut=34 phase=6 pending_149us timeout_150us failures=35
+cut=35 phase=5 pending_149us timeout_150us failures=36
+cut=36 phase=6 pending_149us timeout_150us failures=37
+cut=37 phase=5 pending_149us timeout_150us failures=38
+cut=38 phase=6 pending_149us timeout_150us failures=39
+cut=39 phase=5 pending_149us timeout_150us failures=40
+cut=40 phase=6 pending_149us timeout_150us failures=41
+cut=41 phase=5 pending_149us timeout_150us failures=42
+cut=42 phase=6 pending_149us timeout_150us failures=43
+cut=43 phase=5 pending_149us timeout_150us failures=44
+cut=44 phase=6 pending_149us timeout_150us failures=45
+cut=45 phase=5 pending_149us timeout_150us failures=46
+cut=46 phase=6 pending_149us timeout_150us failures=47
+cut=47 phase=5 pending_149us timeout_150us failures=48
+cut=48 phase=6 pending_149us timeout_150us failures=49
+cut=49 phase=5 pending_149us timeout_150us failures=50
+cut=50 phase=6 pending_149us timeout_150us failures=51
+cut=51 phase=5 pending_149us timeout_150us failures=52
+cut=52 phase=6 pending_149us timeout_150us failures=53
+cut=53 phase=5 pending_149us timeout_150us failures=54
+cut=54 phase=6 pending_149us timeout_150us failures=55
+cut=55 phase=5 pending_149us timeout_150us failures=56
+cut=56 phase=6 pending_149us timeout_150us failures=57
+cut=57 phase=5 pending_149us timeout_150us failures=58
+cut=58 phase=6 pending_149us timeout_150us failures=59
+cut=59 phase=5 pending_149us timeout_150us failures=60
+cut=60 phase=6 pending_149us timeout_150us failures=61
+cut=61 phase=5 pending_149us timeout_150us failures=62
+cut=62 phase=6 pending_149us timeout_150us failures=63
+cut=63 phase=5 pending_149us timeout_150us failures=64
+cut=64 phase=6 pending_149us timeout_150us failures=65
+cut=65 phase=5 pending_149us timeout_150us failures=66
+cut=66 phase=6 pending_149us timeout_150us failures=67
+cut=67 phase=5 pending_149us timeout_150us failures=68
+cut=68 phase=6 pending_149us timeout_150us failures=69
+cut=69 phase=5 pending_149us timeout_150us failures=70
+cut=70 phase=6 pending_149us timeout_150us failures=71
+cut=71 phase=5 pending_149us timeout_150us failures=72
+cut=72 phase=6 pending_149us timeout_150us failures=73
+cut=73 phase=5 pending_149us timeout_150us failures=74
+cut=74 phase=6 pending_149us timeout_150us failures=75
+cut=75 phase=5 pending_149us timeout_150us failures=76
+cut=76 phase=6 pending_149us timeout_150us failures=77
+cut=77 phase=5 pending_149us timeout_150us failures=78
+cut=78 phase=6 pending_149us timeout_150us failures=79
+cut=79 phase=5 pending_149us timeout_150us failures=80
+cut=80 phase=6 pending_149us timeout_150us failures=81
+cut=81 phase=5 pending_149us timeout_150us failures=82
+cut=82 phase=6 pending_149us timeout_150us failures=83
+tick=168022 temp=--.- humi=--.- th=30.0 alarm=0 sensor_state=FAULT STATE=FAULT fail_cnt=84 key_lat_ms=0 samples=84 failures=84 restarts=1 gap_ms=2000 err_ms=0 max_us=0
+tick=170022 temp=32.1 humi=55.0 th=30.0 alarm=1 sensor_state=OK STATE=OK fail_cnt=0 key_lat_ms=0 samples=85 failures=84 restarts=1 gap_ms=2000 err_ms=0 max_us=0
+PASS 83 disconnect positions, checksum reject and recover, UART, OLED frames=174, backup restart=2

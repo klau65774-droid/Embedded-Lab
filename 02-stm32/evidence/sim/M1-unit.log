@@ -1,0 +1,16 @@
+PASS wrap 0xFFFFFFF0 -> 0x00000010 delta=32 period=20; start=19 ticks; injected jitter=7 ms
+th=300 temp=299 alarm=0
+th=300 temp=300 alarm=1
+th=300 temp=299 alarm=1
+th=300 temp=295 alarm=1
+th=300 temp=281 alarm=1
+th=300 temp=280 alarm=0
+th=300 temp=281 alarm=0
+PASS hysteresis; moving average 8 x 0..4095 -> 150..450 both ways; PWM
+PASS miss 1/2 hold, valid clears streak
+tick=0 temp=--.- humi=--.- th=15.0 alarm=0 sensor_state=FAULT STATE=FAULT fail_cnt=3 key_lat_ms=0 samples=0 failures=0 restarts=0 gap_ms=0 err_ms=0 max_us=0
+tick=0 temp=--.- humi=--.- th=15.0 alarm=0 sensor_state=FAULT STATE=FAULT fail_cnt=4 key_lat_ms=0 samples=0 failures=0 restarts=0 gap_ms=0 err_ms=0 max_us=0
+PASS fault on 3, hold on 4, no stale data on 3 pages/UART/latch, recover 29.0 C
+PASS bounce, press=23 switch=60 latency=37 ms, hold no repeats
+1999 -> ERR RANGE interval=3500
+PASS 2000 -> OK
