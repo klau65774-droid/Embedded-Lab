@@ -1,0 +1,12 @@
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/line.c tests/test_line.c -o evidence/sim/test_line.exe
+exit=0
+> .\evidence\sim\test_line.exe 
+PASS CRLF / isolated CR / LONG > CHAR / overflow > LONG / recovery
+exit=0
+=== Round-1 2026-12-18T13:18:03.5014606+08:00 ===
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/line.c tests/test_line.c -o evidence/sim/test_line.exe
+exit=0
+> .\evidence\sim\test_line.exe 
+PASS LONG for 63 printable + CR + A and 4 printable + TAB + 65 printable
+PASS CRLF / isolated CR / LONG > CHAR / overflow > LONG / recovery
+exit=0

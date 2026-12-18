@@ -1,0 +1,8 @@
+First setup attempt stopped at Set-Content before gcc or tests ran. PowerShell diagnostic:
+Set-Content:
+Line |
+ 147 |  Set-Content -LiteralPath 'tests/hal_stub/stm32f4xx_hal.h' -Encoding u …
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Could not find a part of the path 'tests\hal_stub\stm32f4xx_hal.h'.
+
+Recovery: create tests/hal_stub before writing the stub header. Build and test output in M7.log.

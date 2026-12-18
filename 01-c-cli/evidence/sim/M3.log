@@ -1,0 +1,5 @@
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/line.c core/cli.c pc/device_pc.c pc/main_pc.c -o cli.exe
+exit=0
+> C:\Python314\python.exe -c import subprocess; p=subprocess.run(["cli.exe"],input=b"HELP\nLED ON\nSET INTERVAL 000500\nSTATUS\nRESET\nSTATUS\nbad\nEXIT\n",capture_output=True); print(p); assert p.returncode==0 and not p.stderr and p.stdout==b"OK HELP VERSION STATUS LED GET SET RESET\nOK LED=ON\nOK INTERVAL=500\nOK LED=ON INTERVAL=500\nOK RESET\nOK LED=OFF INTERVAL=2000\nERR CMD\nOK BYE\n"
+CompletedProcess(args=['cli.exe'], returncode=0, stdout=b'OK HELP VERSION STATUS LED GET SET RESET\nOK LED=ON\nOK INTERVAL=500\nOK LED=ON INTERVAL=500\nOK RESET\nOK LED=OFF INTERVAL=2000\nERR CMD\nOK BYE\n', stderr=b'')
+exit=0

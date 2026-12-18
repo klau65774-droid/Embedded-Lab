@@ -1,0 +1,39 @@
+
+Path : legacy\cli.exe
+Hash : C781C3F42AECFFBF5D965A06941901CCB85188D52D45CBC6BFBCD9192F441BAE
+
+Path : legacy\main.c
+Hash : C441F8E82A36BDE159244D7BFB5B4BC73FB790BD980B5FAAAEC4DA591F4CA2F3
+
+Path : legacy\notes.md
+Hash : 572A2A4AE0444B3408B80C37E524BF04549543B29126DE0225731A5E4E1FA0C6
+
+Path : legacy\README.md
+Hash : 52022B432535329ACA70551451AA0F7FC7DF84A2D1E0622280D3598E973C2559
+
+Path : docs\ADR_ACADEMIC.md
+Hash : E9993253EA066EE9AA1F69FF5D8601036AA90DFA48B25AE261303F1E54E1ABD1
+
+Path : docs\refs.bib
+Hash : D6F5E8BD51D4B561438D83B0FD6B44A00AD9F7262CEFB34F89577D29397656CE
+
+Path : docs\SPEC_LOCK.md
+Hash : EF4F8A4AC308AF8F80069F12A6EF215A8507F790A84C2857D1C718592EBBE4BC
+
+
+> gcc --version
+gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+exit=0
+> C:\Python314\python.exe --version
+Python 3.14.3
+exit=0
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 legacy/main.c -o evidence/sim/lesson.exe
+exit=0
+> .\evidence\sim\lesson.exe 
+Embedded CLI v0.1
+LED = 0
+exit=0

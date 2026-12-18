@@ -1,0 +1,11 @@
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/cli.c tests/test_cli.c -o evidence/sim/test_cli.exe
+exit=0
+> .\evidence\sim\test_cli.exe 
+PASS exact fit / truncation / zero capacity / no mutation / decimal guard / EXIT disabled
+exit=0
+=== Round-1 2026-12-18T13:18:03.9589355+08:00 ===
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/cli.c tests/test_cli.c -o evidence/sim/test_cli.exe
+exit=0
+> .\evidence\sim\test_cli.exe 
+PASS exact fit / truncation / zero capacity / no mutation / decimal guard / EXIT disabled
+exit=0

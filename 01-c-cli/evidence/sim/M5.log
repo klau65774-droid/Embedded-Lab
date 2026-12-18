@@ -1,0 +1,5 @@
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/line.c core/cli.c pc/device_pc.c pc/main_pc.c -o cli.exe
+exit=0
+> C:\Python314\python.exe -c import subprocess; p=subprocess.run(["cli.exe"],input=b"\0"+b" "*63+b"\nLED ON\r\nSET INTERVAL 9999999999999abc\nLED OFF\x1a\nSTATUS\nEXIT\n",capture_output=True); print(p); assert p.returncode==0 and not p.stderr and p.stdout==b"ERR LONG\nOK LED=ON\nERR ARG\nERR CHAR\nOK LED=ON INTERVAL=2000\nOK BYE\n"
+CompletedProcess(args=['cli.exe'], returncode=0, stdout=b'ERR LONG\nOK LED=ON\nERR ARG\nERR CHAR\nOK LED=ON INTERVAL=2000\nOK BYE\n', stderr=b'')
+exit=0

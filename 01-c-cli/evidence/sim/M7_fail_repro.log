@@ -1,0 +1,15 @@
+
+Path : stm32\uart_cli_port.c
+Hash : 7BF5FB9A92E4C5FDA22E166378994529494DA8F2421DB0599BD5E7AB719153F6
+
+
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Itests/hal_stub core/line.c core/cli.c stm32/ring_buffer.c stm32/rx_line.c stm32/uart_cli_port.c tests/test_uart_port.c -o evidence/sim/test_uart_port.exe
+exit=0
+> .\evidence\sim\test_uart_port.exe P0-1
+P0-1 after FE + RX complete + poll: armed=0 busy_rx=0 error=4
+Assertion failed: slot && uart.RxState == HAL_UART_STATE_BUSY_RX, file tests/test_uart_port.c, line 92
+exit=-1073740791
+> .\evidence\sim\test_uart_port.exe P1-1
+P1-1 after TX unlock: conflicts=1 armed=0 pending_tx_check=1 bytes=11
+Assertion failed: lock_conflicts == 1 && slot && !check_next_tx, file tests/test_uart_port.c, line 105
+exit=-1073740791

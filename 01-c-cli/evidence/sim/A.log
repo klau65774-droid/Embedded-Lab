@@ -1,0 +1,58 @@
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/line.c core/cli.c pc/device_pc.c pc/main_pc.c -o cli.exe
+exit=0
+> C:\Python314\python.exe tests/run_acceptance_pc.py
+T01.1 PASS exit=0 lines=3
+T02.1 PASS exit=0 lines=5
+T03.1 PASS exit=0 lines=3
+T04.1 PASS exit=0 lines=4
+T04.2 PASS exit=0 lines=6
+T05.1 PASS exit=0 lines=4
+T05.2 PASS exit=0 lines=4
+T06.1 PASS exit=0 lines=6
+T06.2 PASS exit=0 lines=4
+T07.1 PASS exit=0 lines=5
+T07.2 PASS exit=0 lines=6
+T08.1 PASS exit=0 lines=1
+T09.1 PASS exit=0 lines=3
+T09.2 PASS exit=0 lines=5
+T10.1 PASS exit=0 lines=4
+T10.2 PASS exit=0 lines=7
+T11.1 PASS exit=0 lines=1
+T11.2 PASS exit=0 lines=0
+T11.3 PASS exit=0 lines=1
+T11.4 PASS exit=0 lines=0
+T12.1 PASS exit=0 lines=100
+12/12 PASS, 21 processes
+exit=0
+=== Round-1 2026-12-18T13:18:06.2147222+08:00 ===
+> python --version
+Python 3.14.3
+exit=0
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/line.c core/cli.c pc/device_pc.c pc/main_pc.c -o cli.exe
+exit=0
+> python tests/run_acceptance_pc.py
+T01.1 PASS exit=0 lines=3
+T02.1 PASS exit=0 lines=5
+T03.1 PASS exit=0 lines=3
+T04.1 PASS exit=0 lines=4
+T04.2 PASS exit=0 lines=6
+T05.1 PASS exit=0 lines=4
+T05.2 PASS exit=0 lines=4
+T06.1 PASS exit=0 lines=6
+T06.2 PASS exit=0 lines=4
+T07.1 PASS exit=0 lines=5
+T07.2 PASS exit=0 lines=6
+T08.1 PASS exit=0 lines=1
+T09.1 PASS exit=0 lines=3
+T09.2 PASS exit=0 lines=5
+T09.3 PASS exit=0 lines=1
+T09.4 PASS exit=0 lines=1
+T10.1 PASS exit=0 lines=4
+T10.2 PASS exit=0 lines=7
+T11.1 PASS exit=0 lines=1
+T11.2 PASS exit=0 lines=0
+T11.3 PASS exit=0 lines=1
+T11.4 PASS exit=0 lines=0
+T12.1 PASS exit=0 lines=100
+12/12 PASS, 23 processes
+exit=0

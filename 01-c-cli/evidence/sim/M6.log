@@ -1,0 +1,29 @@
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 stm32/ring_buffer.c tests/test_ring_buffer.c -o evidence/sim/test_ring_buffer.exe
+exit=0
+> .\evidence\sim\test_ring_buffer.exe 
+PASS empty read
+PASS 127 accepted, 128th refused, sticky overflow consumed once
+PASS read 64, write 64, FIFO 64..190 across wrap
+PASS flush, new event, recovery, 65536 push/pop pairs
+exit=0
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/line.c stm32/ring_buffer.c stm32/rx_line.c tests/test_rx_line.c -o evidence/sim/test_rx_line.exe
+exit=0
+> .\evidence\sim\test_rx_line.exe 
+PASS split CRLF and consecutive lines
+PASS discard stale LF / repeated loss / single overflow / STATUS recovery
+exit=0
+=== Round-1 2026-12-18T13:18:04.3743902+08:00 ===
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 stm32/ring_buffer.c tests/test_ring_buffer.c -o evidence/sim/test_ring_buffer.exe
+exit=0
+> .\evidence\sim\test_ring_buffer.exe 
+PASS empty read
+PASS 127 accepted, 128th refused, sticky overflow consumed once
+PASS read 64, write 64, FIFO 64..190 across wrap
+PASS flush, new event, recovery, 65536 push/pop pairs
+exit=0
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 core/line.c stm32/ring_buffer.c stm32/rx_line.c tests/test_rx_line.c -o evidence/sim/test_rx_line.exe
+exit=0
+> .\evidence\sim\test_rx_line.exe 
+PASS split CRLF and consecutive lines
+PASS discard stale LF / repeated loss / single overflow / STATUS recovery
+exit=0

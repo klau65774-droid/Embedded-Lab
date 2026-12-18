@@ -1,0 +1,16 @@
+build/
+*.exe
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.pdb
+*.pyc
+__pycache__/
+.venv/
+.env
+.vscode/
+.DS_Store
+Thumbs.db

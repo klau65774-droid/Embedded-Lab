@@ -1,0 +1,43 @@
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Itests/hal_stub core/line.c core/cli.c stm32/ring_buffer.c stm32/rx_line.c stm32/uart_cli_port.c tests/test_uart_port.c -o evidence/sim/test_uart_port.exe
+exit=0
+> .\evidence\sim\test_uart_port.exe 
+PC HAL stub only - no STM32 hardware
+PASS callback deferral, active-low mapping, EXIT disabled, RESET
+PASS injected error callback, failed rearm and retry, queue overflow recovery
+PASS TX failure surfaced without replay
+exit=0
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Itests/hal_stub core/line.c core/cli.c stm32/ring_buffer.c stm32/rx_line.c stm32/uart_cli_port.c tests/test_uart_port.c -o evidence/sim/test_uart_port.exe
+exit=0
+> .\evidence\sim\test_uart_port.exe P0-1
+PC HAL stub only - no STM32 hardware
+PASS P0-1 nonblocking FE, rearm, one overflow, STATUS recovery
+P0-1 after FE + RX complete + poll: armed=1 busy_rx=1 error=0
+exit=0
+> .\evidence\sim\test_uart_port.exe P1-1
+PC HAL stub only - no STM32 hardware
+P1-1 after TX unlock: conflicts=1 armed=1 pending_tx_check=0 bytes=53
+PASS P1-1 immediate RX retry, queued replies and partial command preserved
+exit=0
+> .\evidence\sim\test_uart_port.exe 
+PC HAL stub only - no STM32 hardware
+PASS P0-1 nonblocking FE, rearm, one overflow, STATUS recovery
+PASS P1-1 immediate RX retry, queued replies and partial command preserved
+PASS callback deferral, active-low mapping, EXIT disabled, RESET
+PASS injected error callback, failed rearm and retry, queue overflow recovery
+PASS TX failure surfaced without replay
+P0-1 after FE + RX complete + poll: armed=1 busy_rx=1 error=0
+P1-1 after TX unlock: conflicts=1 armed=1 pending_tx_check=0 bytes=53
+exit=0
+=== Round-1 2026-12-18T13:18:05.4025299+08:00 ===
+> gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Itests/hal_stub core/line.c core/cli.c stm32/ring_buffer.c stm32/rx_line.c stm32/uart_cli_port.c tests/test_uart_port.c -o evidence/sim/test_uart_port.exe
+exit=0
+> .\evidence\sim\test_uart_port.exe 
+PC HAL stub only - no STM32 hardware
+PASS P0-1 nonblocking FE, rearm, one overflow, STATUS recovery
+PASS P1-1 immediate RX retry, queued replies and partial command preserved
+PASS callback deferral, active-low mapping, EXIT disabled, RESET
+PASS injected error callback, failed rearm and retry, queue overflow recovery
+PASS TX failure surfaced without replay
+P0-1 after FE + RX complete + poll: armed=1 busy_rx=1 error=0
+P1-1 after TX unlock: conflicts=1 armed=1 pending_tx_check=0 bytes=53
+exit=0
