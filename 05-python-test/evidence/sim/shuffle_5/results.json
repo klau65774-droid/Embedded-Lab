@@ -1,0 +1,184 @@
+{
+  "target_mode": "SIMULATED",
+  "hardware_status": "UNVERIFIED_HW，未实测（待硬件上板验收）",
+  "backend": "VirtualDeviceTransport",
+  "run_fault": null,
+  "settings": {
+    "run": "run",
+    "mode": "sim",
+    "baud": 115200,
+    "timeout": 0.2,
+    "manual_hw": false,
+    "seed": 5,
+    "inject_bug": null,
+    "inject_timeout_on": null,
+    "inject_delay_ms": 0,
+    "dirty_failure": false,
+    "archive": null
+  },
+  "pytest": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 1,
+    "incomplete": 0,
+    "exit_code": 0
+  },
+  "cases": {
+    "test_05_toggle": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[plus]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_12_control[cr]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_03_on_loop": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_16_dirty": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[overflow]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_09_silence": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_15_reset": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_11_length[64]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[zeros]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_10_spaces_crlf": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[above]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[lower]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_08_arity": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[decimal]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[hex]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_17_isolation": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_04_off_loop": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[below]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_02_status": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[upper]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[suffix]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_01_connect": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_manual_plug": {
+      "outcome": "skipped",
+      "faults": []
+    },
+    "test_11_length[63]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_18_error_priority": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_14_timeout": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_12_control[nul]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_13_split": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_06_interval[minus]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_12_control[tab]": {
+      "outcome": "passed",
+      "faults": []
+    },
+    "test_07_case": {
+      "outcome": "passed",
+      "faults": []
+    }
+  },
+  "stress": {
+    "total": 1000,
+    "ok": 1000,
+    "proto_fail": 0,
+    "timeout": 0,
+    "transport_err": 0,
+    "duration_s": 0.01727569999638945,
+    "failure_rate": 0.0,
+    "timeout_rate": 0.0,
+    "percentile_method": "nearest-rank (1-based ceil(p*n), no interpolation)",
+    "latency_ok_ms": {
+      "min": 0.006,
+      "max": 0.1526,
+      "p50": 0.0063,
+      "p95": 0.0086,
+      "p99": 0.0198,
+      "R_99_50": 3.1428571428571432
+    },
+    "latency_all_ms": {
+      "min": 0.006,
+      "max": 0.1526,
+      "p50": 0.0063,
+      "p95": 0.0086,
+      "p99": 0.0198,
+      "R_99_50": 3.1428571428571432
+    }
+  },
+  "manual_hw": "skipped"
+}

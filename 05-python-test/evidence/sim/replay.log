@@ -1,0 +1,14 @@
+evidence/sim/bug_fixed 1200 1000 0 0 0 quantiles=matched
+evidence/sim/bug_repro 1199 1000 0 0 0 quantiles=matched
+evidence/sim/delay_5ms 1200 1000 0 0 0 quantiles=matched
+evidence/sim/dirty_failure 1200 1000 0 0 0 quantiles=matched
+evidence/sim/mixed 1011 996 2 1 1 quantiles=matched
+evidence/sim/p01_cli 1192 1000 0 0 0 quantiles=matched
+evidence/sim 1200 1000 0 0 0 quantiles=matched
+evidence/sim/shuffle_1 1200 1000 0 0 0 quantiles=matched
+evidence/sim/shuffle_2 1200 1000 0 0 0 quantiles=matched
+evidence/sim/shuffle_3 1200 1000 0 0 0 quantiles=matched
+evidence/sim/shuffle_4 1200 1000 0 0 0 quantiles=matched
+evidence/sim/shuffle_5 1200 1000 0 0 0 quantiles=matched
+evidence/sim/timeout_toggle 1192 1000 0 0 0 quantiles=matched
+distinct shuffled orders 5

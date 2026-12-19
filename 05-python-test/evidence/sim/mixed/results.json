@@ -1,0 +1,57 @@
+{
+  "target_mode": "SIMULATED",
+  "backend": "NegativeControls",
+  "run_fault": null,
+  "hardware_status": "UNVERIFIED_HW，未实测（待硬件上板验收）",
+  "pytest": {
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "incomplete": 0,
+    "exit_code": 1
+  },
+  "cases": {
+    "test_01_connect": {
+      "outcome": "failed",
+      "faults": [
+        {
+          "phase": "setup",
+          "category": "FLAKY",
+          "seq": 1
+        }
+      ]
+    },
+    "test_02_status": {
+      "outcome": "passed",
+      "faults": []
+    }
+  },
+  "manual_hw": "not run",
+  "stress": {
+    "total": 1000,
+    "ok": 996,
+    "proto_fail": 2,
+    "timeout": 1,
+    "transport_err": 1,
+    "duration_s": 0.03210529999341816,
+    "failure_rate": 0.0040000000000000036,
+    "timeout_rate": 0.001,
+    "percentile_method": "nearest-rank (1-based ceil(p*n), no interpolation)",
+    "latency_ok_ms": {
+      "min": 0.0022,
+      "max": 0.0519,
+      "p50": 0.0025,
+      "p95": 0.0035,
+      "p99": 0.0102,
+      "R_99_50": 4.08
+    },
+    "latency_all_ms": {
+      "min": 0.0022,
+      "max": 25.2128,
+      "p50": 0.0025,
+      "p95": 0.0036,
+      "p99": 0.0102,
+      "R_99_50": 4.08
+    }
+  }
+}
