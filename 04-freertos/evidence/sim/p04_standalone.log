@@ -1,0 +1,41 @@
+[SIM] PowerShell PATH restricted to Windows system directories
+$ ./build/monitor_M2_O0_ubsan.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=191 yields=191 wake_yields=52 mutex_takes=16 boosts=2 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ ./build/monitor_M2_O0.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=191 yields=191 wake_yields=52 mutex_takes=16 boosts=2 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ ./build/monitor_M2_O2_ubsan.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=191 yields=191 wake_yields=52 mutex_takes=16 boosts=2 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ ./build/monitor_M2_O2.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=191 yields=191 wake_yields=52 mutex_takes=16 boosts=2 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ ./build/monitor_M3_O0_ubsan.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=191 yields=191 wake_yields=52 mutex_takes=16 boosts=2 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ ./build/monitor_M3_O0.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=191 yields=191 wake_yields=52 mutex_takes=16 boosts=2 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ ./build/monitor_M3_O2_ubsan.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=191 yields=191 wake_yields=52 mutex_takes=16 boosts=2 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ ./build/monitor_M3_O2.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=191 yields=191 wake_yields=52 mutex_takes=16 boosts=2 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0

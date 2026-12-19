@@ -1,0 +1,48 @@
+$ gcc -dumpfullversion
+16.2.0
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -O2 -fsanitize=undefined -fsanitize-trap=undefined core/monitor.c tests/core_test.c -o build/core_M3_O2_ubsan.exe
+exit=0
+$ build/core_M3_O2_ubsan.exe
+[SIM] core parser, nearest-rank, wrap, ledger, filter, 16 masks OK
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -O2 -fsanitize=undefined -fsanitize-trap=undefined -Isim -Istm32_freertos -pthread -DSTAGE=3 core/monitor.c stm32_freertos/tasks.c stm32_freertos/iwdg.c sim/kernel.c tests/system_test.c -o build/monitor_M3_O2_ubsan.exe
+exit=0
+$ build/monitor_M3_O2_ubsan.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=171 yields=171 mutex_takes=12 boosts=1 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ build/monitor_M3_O2_ubsan.exe steady
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E1 period_ms=50 jitter_min/max_ms=0/0 submitted=201 write_ok=201 write_fail=0 dropped_full=0 in_queue_now=0 peak_raw/store=1/1 interval_ms=50..50 p95_normal/backpressure_ms=0/0 raw_lost=0 tx_lost=0 snapshot_miss=0 missing=0x00  fault=0 Task_Store=716 Words/2864 Bytes Task_Process=692 Words/2768 Bytes Task_Comm=1456 Words/5824 Bytes Task_Sample=716 Words/2864 Bytes Task_Watchdog=720 Words/2880 Bytes
+exit=0
+$ build/monitor_M3_O2_ubsan.exe load
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E3 pressure=0 probes=128 bins_ms_1_to_10=12,13,13,13,13,13,13,13,13,12
+[SIM] E2 normal t=2688 submitted=135 write_ok=134 write_fail=1 dropped_full=0 in_queue_now=0 raw=0 store=0 peaks=1/1 raw_lost=0
+[SIM] E3 pressure=1 probes=128 bins_ms_1_to_10=12,13,13,13,13,13,13,13,13,12
+[SIM] E2 slow t=6178 submitted=309 write_ok=160 write_fail=1 dropped_full=139 in_queue_now=9 raw=0 store=8 peaks=1/8 raw_lost=0
+[SIM] E3 comm_rtt_normal_p95_ms=10 comm_rtt_backpressure_p95_ms=10 sample_interval_min/max_ms=20/20
+[SIM] E2 during drops SIM_SOURCE seq=351 ms=7000 filtered=242 alarm=0 last_written=214
+[SIM] E2 restore t=8011 submitted=401 write_ok=166 write_fail=1 dropped_full=225 in_queue_now=9 raw=0 store=8 peaks=1/8 raw_lost=0
+[SIM] E2 stop t=8051 submitted=403 write_ok=166 write_fail=1 dropped_full=227 in_queue_now=9 raw=0 store=8 peaks=1/8 raw_lost=0
+[SIM] E2 drained t=10000 submitted=403 write_ok=175 write_fail=1 dropped_full=227 in_queue_now=0 raw=0 store=0 peaks=1/8 raw_lost=0
+[SIM] E2 error=0 attempts=176 feeds=10
+exit=0
+$ build/monitor_M3_O2_ubsan.exe 0
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E4 first_failed_window_end_ms=2000 missing=Task_Store mask=0x01 feeds_after_fault=0 refusals=2
+exit=0
+$ build/monitor_M3_O2_ubsan.exe 1
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E4 first_failed_window_end_ms=2000 missing=Task_Process mask=0x02 feeds_after_fault=0 refusals=2
+exit=0
+$ build/monitor_M3_O2_ubsan.exe 2
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E4 first_failed_window_end_ms=2000 missing=Task_Comm mask=0x04 feeds_after_fault=0 refusals=2
+exit=0
+$ build/monitor_M3_O2_ubsan.exe 3
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E4 first_failed_window_end_ms=2000 missing=Task_Sample mask=0x08 feeds_after_fault=0 refusals=2
+exit=0

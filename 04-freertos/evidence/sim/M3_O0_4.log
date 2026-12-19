@@ -1,0 +1,24 @@
+$ gcc -dumpfullversion
+16.2.0
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 core/monitor.c tests/core_test.c -o build/core_M3_O0.exe
+exit=0
+$ build/core_M3_O0.exe
+[SIM] core parser, nearest-rank, wrap, ledger, filter, 16 masks OK
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 -Isim -Istm32_freertos -pthread -DSTAGE=3 core/monitor.c stm32_freertos/tasks.c stm32_freertos/iwdg.c sim/kernel.c tests/system_test.c -static -o build/monitor_M3_O0.exe
+tests/system_test.c: In function 'ping_train':
+tests/system_test.c:157:77: error: stray '\' in program
+  157 |     printf("[SIM] E3 pressure=%u probes=%u wake_yields=%u bins_ms_0_to_10=",\n           (unsigned)pressure, WINDOW, wake_yields - initial_wakes);
+      |                                                                             ^
+tests/system_test.c:157:78: error: implicit declaration of function 'n' [-Wimplicit-function-declaration]
+  157 |     printf("[SIM] E3 pressure=%u probes=%u wake_yields=%u bins_ms_0_to_10=",\n           (unsigned)pressure, WINDOW, wake_yields - initial_wakes);
+      |                                                                              ^
+tests/system_test.c:157:91: error: expected expression before 'unsigned'
+  157 |     printf("[SIM] E3 pressure=%u probes=%u wake_yields=%u bins_ms_0_to_10=",\n           (unsigned)pressure, WINDOW, wake_yields - initial_wakes);
+      |                                                                                           ^~~~~~~~
+tests/system_test.c:157:100: error: expected ')' before 'pressure'
+  157 |     printf("[SIM] E3 pressure=%u probes=%u wake_yields=%u bins_ms_0_to_10=",\n           (unsigned)pressure, WINDOW, wake_yields - initial_wakes);
+      |           ~                                                                                        ^~~~~~~~
+      |                                                                                                    )
+exit=1

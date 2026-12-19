@@ -1,0 +1,49 @@
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -Isim -Istm32_freertos -pthread -static -g -O0 tests/round1_probe.c core/monitor.c stm32_freertos/iwdg.c -o build/round1_probe.exe
+exit=0
+$ build/round1_probe.exe
+[SIM] PING arrival=11 reply=20 RTT=9 wake_yields=0
+[SIM] TELE held_snapshot reply=ERR snapshot_miss=0
+[SIM] format_status cap=197 truncated=1 NUL=1 canary=intact
+[SIM] negative second snprintf: calls=6 expected=2
+exit=1
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -Isim -Istm32_freertos -pthread -static -O2 tests/round1_probe.c core/monitor.c stm32_freertos/iwdg.c -o build/round1_probe.exe
+exit=0
+$ build/round1_probe.exe
+[SIM] PING arrival=11 reply=20 RTT=9 wake_yields=0
+[SIM] TELE held_snapshot reply=ERR snapshot_miss=0
+[SIM] format_status cap=197 truncated=1 NUL=1 canary=intact
+[SIM] negative second snprintf: calls=6 expected=2
+exit=1
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -Isim -Istm32_freertos -pthread -static -g -O0 -fsanitize=undefined -fsanitize-trap=undefined tests/round1_probe.c core/monitor.c stm32_freertos/iwdg.c -o build/round1_probe.exe
+exit=0
+$ build/round1_probe.exe
+[SIM] PING arrival=11 reply=20 RTT=9 wake_yields=0
+[SIM] TELE held_snapshot reply=ERR snapshot_miss=0
+[SIM] format_status cap=197 truncated=1 NUL=1 canary=intact
+[SIM] negative second snprintf: calls=6 expected=2
+exit=1
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -Isim -Istm32_freertos -pthread -static -O2 -fsanitize=undefined -fsanitize-trap=undefined tests/round1_probe.c core/monitor.c stm32_freertos/iwdg.c -o build/round1_probe.exe
+exit=0
+$ build/round1_probe.exe
+[SIM] PING arrival=11 reply=20 RTT=9 wake_yields=0
+[SIM] TELE held_snapshot reply=ERR snapshot_miss=0
+[SIM] format_status cap=197 truncated=1 NUL=1 canary=intact
+[SIM] negative second snprintf: calls=6 expected=2
+exit=1
+$ objdump -p build/monitor_M2_O0.exe [DLL imports]
+KERNEL32.dll api-ms-win-crt-environment-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll libwinpthread-1.dll
+$ objdump -p build/monitor_M2_O0_ubsan.exe [DLL imports]
+KERNEL32.dll api-ms-win-crt-environment-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll libwinpthread-1.dll
+$ objdump -p build/monitor_M2_O2.exe [DLL imports]
+KERNEL32.dll api-ms-win-crt-environment-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll libwinpthread-1.dll
+$ objdump -p build/monitor_M2_O2_ubsan.exe [DLL imports]
+KERNEL32.dll api-ms-win-crt-environment-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll libwinpthread-1.dll
+$ objdump -p build/monitor_M3_O0.exe [DLL imports]
+KERNEL32.dll api-ms-win-crt-environment-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll libwinpthread-1.dll
+$ objdump -p build/monitor_M3_O0_ubsan.exe [DLL imports]
+KERNEL32.dll api-ms-win-crt-environment-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll libwinpthread-1.dll
+$ objdump -p build/monitor_M3_O2.exe [DLL imports]
+KERNEL32.dll api-ms-win-crt-environment-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll libwinpthread-1.dll
+$ objdump -p build/monitor_M3_O2_ubsan.exe [DLL imports]
+KERNEL32.dll api-ms-win-crt-environment-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll libwinpthread-1.dll
+RESULT=FAIL

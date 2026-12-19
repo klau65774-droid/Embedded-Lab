@@ -1,0 +1,17 @@
+# Build artifacts
+build/
+out/
+*.o
+*.obj
+*.exe
+*.elf
+*.bin
+*.hex
+*.map
+*.d
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

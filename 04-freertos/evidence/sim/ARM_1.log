@@ -1,0 +1,14 @@
+[BUILD] ARM objects only, SDK prefix mapped to $CUBE_F4; UNVERIFIED_HW
+$ armclang --version
+Product: MDK Plus 5.38
+Component: Arm Compiler for Embedded 6.19
+Tool: armclang [5e73cb00]
+
+Target: unspecified-arm-none-unspecified
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -DSTM32F407xx -Icore -Istm32_freertos -isystem $CUBE_F4\Middlewares\Third_Party\FreeRTOS\Source\include -isystem $CUBE_F4\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F -isystem $CUBE_F4\Drivers\CMSIS\Include -isystem $CUBE_F4\Drivers\CMSIS\Device\ST\STM32F4xx\Include -c core/monitor.c -o build/monitor.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -DSTM32F407xx -Icore -Istm32_freertos -isystem $CUBE_F4\Middlewares\Third_Party\FreeRTOS\Source\include -isystem $CUBE_F4\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F -isystem $CUBE_F4\Drivers\CMSIS\Include -isystem $CUBE_F4\Drivers\CMSIS\Device\ST\STM32F4xx\Include -c stm32_freertos/tasks.c -o build/tasks.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -DSTM32F407xx -Icore -Istm32_freertos -isystem $CUBE_F4\Middlewares\Third_Party\FreeRTOS\Source\include -isystem $CUBE_F4\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F -isystem $CUBE_F4\Drivers\CMSIS\Include -isystem $CUBE_F4\Drivers\CMSIS\Device\ST\STM32F4xx\Include -c stm32_freertos/iwdg.c -o build/iwdg.o
+exit=0

@@ -1,0 +1,19 @@
+$ gcc -dumpfullversion
+16.2.0
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 core/monitor.c tests/core_test.c -o build/core_M3_O0.exe
+exit=0
+$ build/core_M3_O0.exe
+[SIM] core parser, nearest-rank, wrap, ledger, filter, 16 masks OK
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 -Isim -Istm32_freertos -pthread -DSTAGE=3 core/monitor.c stm32_freertos/tasks.c stm32_freertos/iwdg.c sim/kernel.c tests/system_test.c -o build/monitor_M3_O0.exe
+exit=0
+$ build/monitor_M3_O0.exe
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+[SIM] E5 threads=5 default_ms=2000 feeds=4 ISR=171 yields=171 mutex_takes=12 boosts=1 waits=4
+[SIM] E5 overflow halt, malloc fault, IWDG busy timeout, RX overflow rejection OK
+exit=0
+$ build/monitor_M3_O0.exe steady
+[SIM] SIM_SOURCE virtual_ms; stack proxy only; UNVERIFIED_HW
+Assertion failed: w && w < (i == COMM ? 1536u : 768u) && strstr(response, pair), file tests/system_test.c, line 107
+exit=3221226505

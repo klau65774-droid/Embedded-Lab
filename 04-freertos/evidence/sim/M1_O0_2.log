@@ -1,0 +1,8 @@
+$ gcc -dumpfullversion
+16.2.0
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 core/monitor.c tests/core_test.c -o build/core_M1_O0.exe
+exit=0
+$ build/core_M1_O0.exe
+[SIM] core parser, nearest-rank, wrap, ledger, filter, 16 masks OK
+exit=0
