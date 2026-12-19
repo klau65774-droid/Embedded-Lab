@@ -1,0 +1,12 @@
+$ gcc -dumpfullversion
+16.2.0
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O0 -Idrivers -Isim -Istorage -Istm32 -Itests/hal_stub drivers/hal_bus.c drivers/bme280.c drivers/w25qxx.c storage/datalog.c sim/mock_bme280.c sim/mock_w25q.c stm32/hal_bus_port.c stm32/app_datalogger.c tests/p03_repro.c -o build/p03_repro.exe
+exit=0
+$ build/p03_repro.exe
+PASS A logger_start=0 SPI_calls=17 mounted=1 sample=0 next=2
+PASS B valid CRC 50->10 last=50 next=51 expected=51 corrupt=1
+PASS C ADC FFFFFFFF T=73 expected low20 T=73
+PASS D persistent HAL_BUSY rc=5 attempts=2 SDA_released=1 expected=2/1
+defects=0/4
+exit=0

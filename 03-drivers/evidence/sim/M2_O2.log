@@ -1,0 +1,24 @@
+$ gcc -dumpfullversion
+16.2.0
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -DSTAGE=2 -Idrivers -Isim -Istorage -O2 drivers/hal_bus.c drivers/bme280.c drivers/w25qxx.c sim/mock_bme280.c sim/mock_w25q.c tests/test_datalogger.c storage/datalog.c -o build/M2_O2.exe
+exit=0
+$ build/M2_O2.exe
+PASS 1a forced t_fine=128422 T=2508
+PASS 1b normal negative T=-1264
+PASS 1c measuring timeout, IO error, ID 0x58 rejected
+PASS 1d wrong address NACK -> STOP, one transaction
+PASS 1e SDA release pulses 1..9 + STOP + reinit, stuck SDA/SCL bounded
+PASS 2a JEDEC EF/17 EF/18, bad vendor/capacity and bounds
+PASS 2b no WREN ignored, page wrap to 0, AA & 55 = 00, WEL reset
+PASS 2c 4096-byte erase, neighbor intact, WEL reset
+PASS 2d dirty second page rejected before first PP
+PASS 2e 0x00F8+8 0x0100+8 WREN=2 PP=2 BUSY=6ms head intact
+PASS 2f MISO FF -> W25Q_ERR_TIMEOUT 10/1000ms (11/1001 SR reads)
+PASS 3 CRC check=29B1 records=300 bytes=4800 pages=19 sectors=2 fields+bytes
+PASS 4 reboot last=300 addr=4800 appended=301
+PASS 5 cut=7 SLOT_CORRUPT_TORN@800 corrupt_cnt=1 last=50 resumed=51@816 intact
+PASS 6 one bit flipped: CRC failure seq=37 addr=576 only, next=101
+PASS 7 STORAGE_FULL slots=512 LOG_ERR_FULL before+after reboot sector0 changed=0 erase=0
+M2 PASS
+exit=0
