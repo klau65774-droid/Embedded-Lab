@@ -1,0 +1,46 @@
+UNVERIFIED_HW | Cortex-M4 | $CUBE = STM32CUBE_F4
+$ armclang --version
+Product: MDK Plus 5.38
+Component: Arm Compiler for Embedded 6.19
+Tool: armclang [5e73cb00]
+
+Target: unspecified-arm-none-unspecified
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -Wall -Wextra -Wpedantic -Werror -c core/modbus_crc.c -o build/arm/modbus_crc.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -Wall -Wextra -Wpedantic -Werror -c core/reg_map.c -o build/arm/reg_map.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -Wall -Wextra -Wpedantic -Werror -c core/modbus_rtu_slave.c -o build/arm/modbus_rtu_slave.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -Wall -Wextra -Wpedantic -Werror -c stm32/rs485_port.c -o build/arm/rs485_port.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -Wall -Wextra -Wpedantic -Werror -c stm32/main.c -o build/arm/main.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -c $CUBE/Projects/STM32F4-Discovery/Templates/Src/system_stm32f4xx.c -o build/arm/system_stm32f4xx.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -c $CUBE/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c -o build/arm/stm32f4xx_hal.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -c $CUBE/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c -o build/arm/stm32f4xx_hal_cortex.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -c $CUBE/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c -o build/arm/stm32f4xx_hal_rcc.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -c $CUBE/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c -o build/arm/stm32f4xx_hal_gpio.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -c $CUBE/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c -o build/arm/stm32f4xx_hal_uart.o
+exit=0
+$ armclang --target=arm-arm-none-eabi -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -std=c17 -O2 -ffunction-sections -fdata-sections -DSTM32F407xx -DUSE_HAL_DRIVER -Icore -Istm32 -isystem$CUBE/Projects/STM32F4-Discovery/Templates/Inc -isystem$CUBE/Drivers/STM32F4xx_HAL_Driver/Inc -isystem$CUBE/Drivers/CMSIS/Device/ST/STM32F4xx/Include -isystem$CUBE/Drivers/CMSIS/Include -c $CUBE/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c -o build/arm/stm32f4xx_hal_dma.o
+exit=0
+$ armasm --cpu=Cortex-M4.fp --apcs=/hardfp $CUBE/Projects/STM32F4-Discovery/Templates/MDK-ARM/startup_stm32f407xx.s -o build/arm/startup.o
+Warning: A1950W: The legacy armasm assembler is deprecated. Consider using the armclang integrated assembler instead.
+0 Errors, 1 Warning
+exit=0
+$ armlink --cpu=Cortex-M4.fp --entry=Reset_Handler --scatter=stm32/f407.sct --info=totals --map --symbols --list=build/arm/p06.map build/arm/startup.o build/arm/modbus_crc.o build/arm/reg_map.o build/arm/modbus_rtu_slave.o build/arm/rs485_port.o build/arm/main.o build/arm/system_stm32f4xx.o build/arm/stm32f4xx_hal.o build/arm/stm32f4xx_hal_cortex.o build/arm/stm32f4xx_hal_rcc.o build/arm/stm32f4xx_hal_gpio.o build/arm/stm32f4xx_hal_uart.o build/arm/stm32f4xx_hal_dma.o -o build/arm/p06.axf
+exit=0
+$ fromelf --bin --output=build/arm/p06.bin build/arm/p06.axf
+exit=0
+image_bytes=5688
+vector SP 0x200007F0
+vector Reset 0x08000229
+vector SysTick 0x080008A1
+vector TIM2 0x080008FD
+vector USART2 0x080009ED

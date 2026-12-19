@@ -1,0 +1,7 @@
+UBSan link probes only
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O1 -fsanitize=undefined -fno-sanitize-recover=undefined core/modbus_crc.c core/reg_map.c core/modbus_rtu_slave.c tests/test_core.c -o build/ubsan_probe.exe
+linker: cannot find -lubsan: No such file or directory
+collect2.exe: error: ld returned 1 exit status
+exit=1
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O1 -fsanitize=undefined -fsanitize-undefined-trap-on-error core/modbus_crc.c core/reg_map.c core/modbus_rtu_slave.c tests/test_core.c -o build/ubsan_probe.exe
+exit=0

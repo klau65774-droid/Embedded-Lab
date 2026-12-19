@@ -1,0 +1,405 @@
+PC simulation | fixed sensor values | UNVERIFIED_HW
+$ gcc -dumpfullversion
+16.2.0
+exit=0
+$ python --version
+Python 3.14.3
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 core/modbus_crc.c core/reg_map.c core/modbus_rtu_slave.c tests/test_core.c -o build/test_core.exe
+exit=0
+$ build/test_core.exe
+crc 01 03 00 00 00 04 -> 44 09 | single-bit mutations=64 units=256 functions=256
+register map: 65536 threshold words, 65536 LED words, 65536 read offsets
+FC10: CRC-valid length/count pairs=64768 | invalid LED, max qty, short output, commit
+core checks=524123
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 core/modbus_crc.c core/reg_map.c core/modbus_rtu_slave.c -Itests/port -Istm32 tests/port/test_port.c stm32/rs485_port.c -o build/test_port_default.exe
+exit=0
+$ build/test_port_default.exe
+UNVERIFIED_HW | host IRQ model baud=9600 PSC=15/83 t35_us=4500 max_rxne_interval_us=2864 guard_us=105 DE_rises=6 forced_abort=1
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 core/modbus_crc.c core/reg_map.c core/modbus_rtu_slave.c -Itests/port -Istm32 -DRS485_T35_US=5000u tests/port/test_port.c stm32/rs485_port.c -o build/test_port_long.exe
+exit=0
+$ build/test_port_long.exe
+UNVERIFIED_HW | host IRQ model baud=9600 PSC=15/83 t35_us=5000 max_rxne_interval_us=2864 guard_us=105 DE_rises=6 forced_abort=1
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 core/modbus_crc.c core/reg_map.c core/modbus_rtu_slave.c -Itests/port -Istm32 -DRS485_BAUD=38400u tests/port/test_port.c stm32/rs485_port.c -o build/test_port_fast.exe
+exit=0
+$ build/test_port_fast.exe
+UNVERIFIED_HW | host IRQ model baud=38400 PSC=15/83 t35_us=1750 max_rxne_interval_us=1036 guard_us=27 DE_rises=6 forced_abort=1
+exit=0
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -Icore -g -O0 core/modbus_crc.c core/reg_map.c core/modbus_rtu_slave.c sim/slave_sim_main.c -o build/slave_sim.exe
+exit=0
+$ python -B tools/modbus_master_verify.py --mode sim --slave build/slave_sim.exe
+SIM binary pipe, fixed registers [-55, 625, 300, 0], UNVERIFIED_HW
+reply_deadline_s=2.0 silence_window_s=0.06
+[initial] TX hex 01 03 00 00 00 04 44 09
+[initial] RX hex 01 03 08 FF C9 02 71 01 2C 00 00 3E 03
+[read-1] TX hex 01 03 00 00 00 01 84 0A
+[read-1] RX hex 01 03 02 FF C9 39 E2
+temperature raw=FF C9 signed=-55 C=-5.5
+[read-2] TX hex 01 03 00 00 00 02 C4 0B
+[read-2] RX hex 01 03 04 FF C9 02 71 DB 5D
+[read-3] TX hex 01 03 00 00 00 03 05 CB
+[read-3] RX hex 01 03 06 FF C9 02 71 01 2C B8 84
+[threshold-min] TX hex 01 06 00 02 FF 38 68 28
+[threshold-min] RX hex 01 06 00 02 FF 38 68 28
+[threshold-min-readback] TX hex 01 03 00 00 00 04 44 09
+[threshold-min-readback] RX hex 01 03 08 FF C9 02 71 FF 38 00 00 4F EF
+[threshold-max] TX hex 01 06 00 02 03 20 29 22
+[threshold-max] RX hex 01 06 00 02 03 20 29 22
+[threshold-max-readback] TX hex 01 03 00 00 00 04 44 09
+[threshold-max-readback] RX hex 01 03 08 FF C9 02 71 03 20 00 00 FF B8
+[led-on] TX hex 01 06 00 03 00 01 B8 0A
+[led-on] RX hex 01 06 00 03 00 01 B8 0A
+[led-on-readback] TX hex 01 03 00 00 00 04 44 09
+[led-on-readback] RX hex 01 03 08 FF C9 02 71 03 20 00 01 3E 78
+[batch] TX hex 01 10 00 02 00 02 04 FF 9C 00 00 82 4C
+[batch] RX hex 01 10 00 02 00 02 E0 08
+[batch-readback] TX hex 01 03 00 00 00 04 44 09
+[batch-readback] RX hex 01 03 08 FF C9 02 71 FF 9C 00 00 0E 0C
+[batch-threshold] TX hex 01 10 00 02 00 01 02 01 5E 27 DA
+[batch-threshold] RX hex 01 10 00 02 00 01 A0 09
+[batch-threshold-readback] TX hex 01 03 00 00 00 04 44 09
+[batch-threshold-readback] RX hex 01 03 08 FF C9 02 71 01 5E 00 00 9E 18
+[batch-led] TX hex 01 10 00 03 00 01 02 00 01 67 A3
+[batch-led] RX hex 01 10 00 03 00 01 F1 C9
+[batch-led-readback] TX hex 01 03 00 00 00 04 44 09
+[batch-led-readback] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[unsupported-04] TX hex 01 04 00 00 00 01 31 CA
+[unsupported-04] RX hex 01 84 01 82 C0
+[unsupported-05] TX hex 01 05 00 00 FF 00 8C 3A
+[unsupported-05] RX hex 01 85 01 83 50
+[read-zero] TX hex 01 03 00 00 00 00 45 CA
+[read-zero] RX hex 01 83 03 01 31
+[read-five] TX hex 01 03 00 00 00 05 85 C9
+[read-five] RX hex 01 83 03 01 31
+[read-span] TX hex 01 03 00 03 00 02 34 0B
+[read-span] RX hex 01 83 02 C0 F1
+[read-wrap] TX hex 01 03 FF FF 00 02 C4 2F
+[read-wrap] RX hex 01 83 02 C0 F1
+[read-short] TX hex 01 03 40 21
+[read-short] RX hex 01 83 03 01 31
+[write-long] TX hex 01 06 00 02 00 FA 00 48 BE
+[write-long] RX hex 01 86 03 02 61
+[write-long-unchanged] TX hex 01 03 00 00 00 04 44 09
+[write-long-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[write-ro0] TX hex 01 06 00 00 00 01 48 0A
+[write-ro0] RX hex 01 86 02 C3 A1
+[write-ro0-unchanged] TX hex 01 03 00 00 00 04 44 09
+[write-ro0-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[write-ro1] TX hex 01 06 00 01 00 01 19 CA
+[write-ro1] RX hex 01 86 02 C3 A1
+[write-ro1-unchanged] TX hex 01 03 00 00 00 04 44 09
+[write-ro1-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[write-outside] TX hex 01 06 00 04 00 00 C8 0B
+[write-outside] RX hex 01 86 02 C3 A1
+[write-outside-unchanged] TX hex 01 03 00 00 00 04 44 09
+[write-outside-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[write-low] TX hex 01 06 00 02 FF 37 28 2C
+[write-low] RX hex 01 86 03 02 61
+[write-low-unchanged] TX hex 01 03 00 00 00 04 44 09
+[write-low-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[write-high] TX hex 01 06 00 02 03 21 E8 E2
+[write-high] RX hex 01 86 03 02 61
+[write-high-unchanged] TX hex 01 03 00 00 00 04 44 09
+[write-high-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[write-led2] TX hex 01 06 00 03 00 02 F8 0B
+[write-led2] RX hex 01 86 03 02 61
+[write-led2-unchanged] TX hex 01 03 00 00 00 04 44 09
+[write-led2-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[atomic-bad-led] TX hex 01 10 00 02 00 02 04 00 FA 00 02 D3 86
+[atomic-bad-led] RX hex 01 90 03 0C 01
+[atomic-bad-led-unchanged] TX hex 01 03 00 00 00 04 44 09
+[atomic-bad-led-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[atomic-bad-threshold] TX hex 01 10 00 02 00 02 04 03 21 00 00 22 38
+[atomic-bad-threshold] RX hex 01 90 03 0C 01
+[atomic-bad-threshold-unchanged] TX hex 01 03 00 00 00 04 44 09
+[atomic-bad-threshold-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-ro] TX hex 01 10 00 01 00 03 06 00 00 00 FA 00 00 97 74
+[batch-ro] RX hex 01 90 02 CD C1
+[batch-ro-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-ro-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-span] TX hex 01 10 00 03 00 02 04 00 00 00 00 B3 BA
+[batch-span] RX hex 01 90 02 CD C1
+[batch-span-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-span-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-wrap] TX hex 01 10 FF FF 00 02 04 00 FA 00 00 D9 6E
+[batch-wrap] RX hex 01 90 02 CD C1
+[batch-wrap-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-wrap-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-no-count] TX hex 01 10 00 02 00 02 E0 08
+[batch-no-count] RX hex 01 90 03 0C 01
+[batch-no-count-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-no-count-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-zero] TX hex 01 10 00 02 00 00 00 08 E8
+[batch-zero] RX hex 01 90 03 0C 01
+[batch-zero-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-zero-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-qty-wrap] TX hex 01 10 00 02 80 01 02 00 FA 26 2F
+[batch-qty-wrap] RX hex 01 90 03 0C 01
+[batch-qty-wrap-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-qty-wrap-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-count] TX hex 01 10 00 02 00 02 02 00 FA 27 B5
+[batch-count] RX hex 01 90 03 0C 01
+[batch-count-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-count-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-short] TX hex 01 10 00 02 00 02 04 00 FA 00 F5 92
+[batch-short] RX hex 01 90 03 0C 01
+[batch-short-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-short-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[batch-long] TX hex 01 10 00 02 00 02 04 00 FA 00 00 00 C6 FD
+[batch-long] RX hex 01 90 03 0C 01
+[batch-long-unchanged] TX hex 01 03 00 00 00 04 44 09
+[batch-long-unchanged] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[boundary-256] TX hex 01 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 5A 5C
+[boundary-256] RX hex 01 84 01 82 C0
+[bad-crc] TX hex 01 06 00 02 01 02 A8 5A
+[bad-crc] RX hex (none) bytes=0 timeout_ms=61.808
+[bad-crc-recovery] TX hex 01 03 00 00 00 04 44 09
+[bad-crc-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[wrong-unit] TX hex 02 06 00 02 01 02 A8 68
+[wrong-unit] RX hex (none) bytes=0 timeout_ms=66.253
+[wrong-unit-recovery] TX hex 01 03 00 00 00 04 44 09
+[wrong-unit-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[broadcast] TX hex 00 06 00 02 01 02 A9 8A
+[broadcast] RX hex (none) bytes=0 timeout_ms=66.812
+[broadcast-recovery] TX hex 01 03 00 00 00 04 44 09
+[broadcast-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[short-0] TX hex (empty)
+[short-0] RX hex (none) bytes=0 timeout_ms=74.305
+[short-0-recovery] TX hex 01 03 00 00 00 04 44 09
+[short-0-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[short-1] TX hex 01
+[short-1] RX hex (none) bytes=0 timeout_ms=72.525
+[short-1-recovery] TX hex 01 03 00 00 00 04 44 09
+[short-1-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[short-2] TX hex 01 03
+[short-2] RX hex (none) bytes=0 timeout_ms=73.389
+[short-2-recovery] TX hex 01 03 00 00 00 04 44 09
+[short-2-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[short-3] TX hex 01 7E 80
+[short-3] RX hex (none) bytes=0 timeout_ms=64.632
+[short-3-recovery] TX hex 01 03 00 00 00 04 44 09
+[short-3-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[oversize-257] TX hex 01 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 DC 3B
+[oversize-257] RX hex (none) bytes=0 timeout_ms=68.277
+[oversize-257-recovery] TX hex 01 03 00 00 00 04 44 09
+[oversize-257-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[oversize-valid-prefix] TX hex 01 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 5A 5C 00
+[oversize-valid-prefix] RX hex (none) bytes=0 timeout_ms=65.783
+[oversize-valid-prefix-recovery] TX hex 01 03 00 00 00 04 44 09
+[oversize-valid-prefix-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+SIM fault 8N1 -> 8E1, parity-error bytes removed, source 01 06 00 02 01 02 A8 5B
+[parity-loss] TX hex 01 02 01 02 A8 5B
+[parity-loss] RX hex (none) bytes=0 timeout_ms=65.796
+Check baud, 8 data bits, even parity, 1 stop bit and UART PE/FE. Restore 9600 8E1 on both ends.
+[parity-recovery] TX hex 01 03 00 00 00 04 44 09
+[parity-recovery] RX hex 01 03 08 FF C9 02 71 01 5E 00 01 5F D8
+[restored-write] TX hex 01 06 00 02 01 02 A8 5B
+[restored-write] RX hex 01 06 00 02 01 02 A8 5B
+[restored-read] TX hex 01 03 00 00 00 04 44 09
+[restored-read] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-001] TX hex 01 03 00 00 00 04 44 09
+[poll-001] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-002] TX hex 01 03 00 00 00 04 44 09
+[poll-002] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-003] TX hex 01 03 00 00 00 04 44 09
+[poll-003] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-004] TX hex 01 03 00 00 00 04 44 09
+[poll-004] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-005] TX hex 01 03 00 00 00 04 44 09
+[poll-005] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-006] TX hex 01 03 00 00 00 04 44 09
+[poll-006] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-007] TX hex 01 03 00 00 00 04 44 09
+[poll-007] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-008] TX hex 01 03 00 00 00 04 44 09
+[poll-008] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-009] TX hex 01 03 00 00 00 04 44 09
+[poll-009] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-010] TX hex 01 03 00 00 00 04 44 09
+[poll-010] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-011] TX hex 01 03 00 00 00 04 44 09
+[poll-011] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-012] TX hex 01 03 00 00 00 04 44 09
+[poll-012] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-013] TX hex 01 03 00 00 00 04 44 09
+[poll-013] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-014] TX hex 01 03 00 00 00 04 44 09
+[poll-014] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-015] TX hex 01 03 00 00 00 04 44 09
+[poll-015] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-016] TX hex 01 03 00 00 00 04 44 09
+[poll-016] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-017] TX hex 01 03 00 00 00 04 44 09
+[poll-017] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-018] TX hex 01 03 00 00 00 04 44 09
+[poll-018] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-019] TX hex 01 03 00 00 00 04 44 09
+[poll-019] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-020] TX hex 01 03 00 00 00 04 44 09
+[poll-020] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-021] TX hex 01 03 00 00 00 04 44 09
+[poll-021] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-022] TX hex 01 03 00 00 00 04 44 09
+[poll-022] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-023] TX hex 01 03 00 00 00 04 44 09
+[poll-023] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-024] TX hex 01 03 00 00 00 04 44 09
+[poll-024] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-025] TX hex 01 03 00 00 00 04 44 09
+[poll-025] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-026] TX hex 01 03 00 00 00 04 44 09
+[poll-026] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-027] TX hex 01 03 00 00 00 04 44 09
+[poll-027] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-028] TX hex 01 03 00 00 00 04 44 09
+[poll-028] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-029] TX hex 01 03 00 00 00 04 44 09
+[poll-029] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-030] TX hex 01 03 00 00 00 04 44 09
+[poll-030] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-031] TX hex 01 03 00 00 00 04 44 09
+[poll-031] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-032] TX hex 01 03 00 00 00 04 44 09
+[poll-032] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-033] TX hex 01 03 00 00 00 04 44 09
+[poll-033] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-034] TX hex 01 03 00 00 00 04 44 09
+[poll-034] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-035] TX hex 01 03 00 00 00 04 44 09
+[poll-035] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-036] TX hex 01 03 00 00 00 04 44 09
+[poll-036] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-037] TX hex 01 03 00 00 00 04 44 09
+[poll-037] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-038] TX hex 01 03 00 00 00 04 44 09
+[poll-038] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-039] TX hex 01 03 00 00 00 04 44 09
+[poll-039] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-040] TX hex 01 03 00 00 00 04 44 09
+[poll-040] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-041] TX hex 01 03 00 00 00 04 44 09
+[poll-041] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-042] TX hex 01 03 00 00 00 04 44 09
+[poll-042] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-043] TX hex 01 03 00 00 00 04 44 09
+[poll-043] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-044] TX hex 01 03 00 00 00 04 44 09
+[poll-044] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-045] TX hex 01 03 00 00 00 04 44 09
+[poll-045] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-046] TX hex 01 03 00 00 00 04 44 09
+[poll-046] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-047] TX hex 01 03 00 00 00 04 44 09
+[poll-047] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-048] TX hex 01 03 00 00 00 04 44 09
+[poll-048] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-049] TX hex 01 03 00 00 00 04 44 09
+[poll-049] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-050] TX hex 01 03 00 00 00 04 44 09
+[poll-050] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-051] TX hex 01 03 00 00 00 04 44 09
+[poll-051] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-052] TX hex 01 03 00 00 00 04 44 09
+[poll-052] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-053] TX hex 01 03 00 00 00 04 44 09
+[poll-053] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-054] TX hex 01 03 00 00 00 04 44 09
+[poll-054] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-055] TX hex 01 03 00 00 00 04 44 09
+[poll-055] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-056] TX hex 01 03 00 00 00 04 44 09
+[poll-056] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-057] TX hex 01 03 00 00 00 04 44 09
+[poll-057] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-058] TX hex 01 03 00 00 00 04 44 09
+[poll-058] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-059] TX hex 01 03 00 00 00 04 44 09
+[poll-059] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-060] TX hex 01 03 00 00 00 04 44 09
+[poll-060] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-061] TX hex 01 03 00 00 00 04 44 09
+[poll-061] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-062] TX hex 01 03 00 00 00 04 44 09
+[poll-062] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-063] TX hex 01 03 00 00 00 04 44 09
+[poll-063] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-064] TX hex 01 03 00 00 00 04 44 09
+[poll-064] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-065] TX hex 01 03 00 00 00 04 44 09
+[poll-065] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-066] TX hex 01 03 00 00 00 04 44 09
+[poll-066] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-067] TX hex 01 03 00 00 00 04 44 09
+[poll-067] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-068] TX hex 01 03 00 00 00 04 44 09
+[poll-068] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-069] TX hex 01 03 00 00 00 04 44 09
+[poll-069] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-070] TX hex 01 03 00 00 00 04 44 09
+[poll-070] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-071] TX hex 01 03 00 00 00 04 44 09
+[poll-071] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-072] TX hex 01 03 00 00 00 04 44 09
+[poll-072] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-073] TX hex 01 03 00 00 00 04 44 09
+[poll-073] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-074] TX hex 01 03 00 00 00 04 44 09
+[poll-074] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-075] TX hex 01 03 00 00 00 04 44 09
+[poll-075] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-076] TX hex 01 03 00 00 00 04 44 09
+[poll-076] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-077] TX hex 01 03 00 00 00 04 44 09
+[poll-077] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-078] TX hex 01 03 00 00 00 04 44 09
+[poll-078] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-079] TX hex 01 03 00 00 00 04 44 09
+[poll-079] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-080] TX hex 01 03 00 00 00 04 44 09
+[poll-080] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-081] TX hex 01 03 00 00 00 04 44 09
+[poll-081] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-082] TX hex 01 03 00 00 00 04 44 09
+[poll-082] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-083] TX hex 01 03 00 00 00 04 44 09
+[poll-083] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-084] TX hex 01 03 00 00 00 04 44 09
+[poll-084] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-085] TX hex 01 03 00 00 00 04 44 09
+[poll-085] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-086] TX hex 01 03 00 00 00 04 44 09
+[poll-086] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-087] TX hex 01 03 00 00 00 04 44 09
+[poll-087] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-088] TX hex 01 03 00 00 00 04 44 09
+[poll-088] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-089] TX hex 01 03 00 00 00 04 44 09
+[poll-089] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-090] TX hex 01 03 00 00 00 04 44 09
+[poll-090] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-091] TX hex 01 03 00 00 00 04 44 09
+[poll-091] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-092] TX hex 01 03 00 00 00 04 44 09
+[poll-092] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-093] TX hex 01 03 00 00 00 04 44 09
+[poll-093] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-094] TX hex 01 03 00 00 00 04 44 09
+[poll-094] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-095] TX hex 01 03 00 00 00 04 44 09
+[poll-095] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-096] TX hex 01 03 00 00 00 04 44 09
+[poll-096] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-097] TX hex 01 03 00 00 00 04 44 09
+[poll-097] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-098] TX hex 01 03 00 00 00 04 44 09
+[poll-098] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-099] TX hex 01 03 00 00 00 04 44 09
+[poll-099] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+[poll-100] TX hex 01 03 00 00 00 04 44 09
+[poll-100] RX hex 01 03 08 FF C9 02 71 01 02 00 01 9F CA
+POLL matched=100/100 rate=100.00% elapsed_ms=10.485 (pipe incl. logging)
+requests=182 replies=172 silent=10 child_exit=0
+exit=0
